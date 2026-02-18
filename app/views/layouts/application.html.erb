@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Recipe Vault" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Recipe Vault">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="app-shell">
+    <nav class="theme-nav">
+      <%= link_to "Recipe Vault", recipes_path, class: "theme-logo" %>
+
+      <div class="flex items-center gap-3 text-xs sm:text-sm">
+        <% if user_signed_in? %>
+          <span class="hidden text-emerald-900/70 sm:inline"><%= current_user.email %></span>
+          <%= button_to "Log out", destroy_user_session_path, method: :delete, class: "btn-secondary px-3 py-1.5 text-xs" %>
+        <% else %>
+          <%= link_to "Admin login", new_user_session_path, class: "btn-primary px-3 py-1.5 text-xs" %>
+        <% end %>
+      </div>
+    </nav>
+
+    <main class="pb-10">
+      <% if notice.present? %>
+        <div class="mx-auto mt-5 w-[min(1200px,calc(100%-2rem))] rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"><%= notice %></div>
+      <% end %>
+
+      <% if alert.present? %>
+        <div class="mx-auto mt-5 w-[min(1200px,calc(100%-2rem))] rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-800"><%= alert %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function() {
+          navigator.serviceWorker.register("/service-worker")
+        })
+      }
+    </script>
+  </body>
+</html>

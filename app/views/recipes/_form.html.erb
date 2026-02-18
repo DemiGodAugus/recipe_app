@@ -1,0 +1,85 @@
+<%= form_with model: recipe, class: "space-y-6" do |form| %>
+  <% if recipe.errors.any? %>
+    <div class="rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-800">
+      <p class="font-semibold">Please fix the following:</p>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        <% recipe.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    <div class="md:col-span-2">
+      <%= form.label :title, class: "field-label" %>
+      <%= form.text_field :title, class: "field-input" %>
+    </div>
+
+    <div class="md:col-span-2">
+      <%= form.label :description, class: "field-label" %>
+      <%= form.text_area :description, rows: 3, class: "field-input" %>
+    </div>
+
+    <div>
+      <%= form.label :category_id, "Category", class: "field-label" %>
+      <%= form.collection_select :category_id, @categories, :id, :name, { prompt: "Choose category" }, class: "field-input" %>
+    </div>
+
+    <div>
+      <%= form.label :meal_type, class: "field-label" %>
+      <%= form.select :meal_type, Recipe::MEAL_TYPES, { prompt: "Choose meal type" }, class: "field-input" %>
+    </div>
+
+    <div>
+      <%= form.label :cuisine, class: "field-label" %>
+      <%= form.select :cuisine, Recipe::CUISINES, { prompt: "Choose cuisine" }, class: "field-input" %>
+    </div>
+
+    <div>
+      <%= form.label :servings, class: "field-label" %>
+      <%= form.number_field :servings, min: 1, class: "field-input" %>
+    </div>
+
+    <div>
+      <%= form.label :prep_minutes, class: "field-label" %>
+      <%= form.number_field :prep_minutes, min: 0, class: "field-input" %>
+    </div>
+
+    <div>
+      <%= form.label :cook_minutes, class: "field-label" %>
+      <%= form.number_field :cook_minutes, min: 0, class: "field-input" %>
+    </div>
+
+    <div class="md:col-span-2">
+      <%= form.label :ingredients, class: "field-label" %>
+      <%= form.text_area :ingredients, rows: 6, placeholder: "List ingredients, one per line.", class: "field-input" %>
+    </div>
+
+    <div class="md:col-span-2">
+      <%= form.label :instructions, class: "field-label" %>
+      <%= form.text_area :instructions, rows: 7, placeholder: "Describe steps clearly.", class: "field-input" %>
+    </div>
+
+    <div class="md:col-span-2">
+      <%= form.label :tag_list, "Tags", class: "field-label" %>
+      <%= form.text_field :tag_list, value: recipe.tag_list, placeholder: "diabetic friendly, high protein, meal prep", class: "field-input" %>
+      <p class="mt-1 text-xs text-slate-500">Comma-separated tags.</p>
+    </div>
+
+    <div class="md:col-span-2">
+      <%= form.label :source_url, class: "field-label" %>
+      <%= form.url_field :source_url, class: "field-input" %>
+    </div>
+
+    <div class="md:col-span-2">
+      <%= form.label :images, class: "field-label" %>
+      <%= form.file_field :images, multiple: true, direct_upload: true, class: "field-input p-2" %>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= form.submit class: "btn-primary" %>
+    <%= link_to "Cancel", recipes_path, class: "btn-secondary" %>
+  </div>
+<% end %>

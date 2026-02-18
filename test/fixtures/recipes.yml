@@ -1,0 +1,25 @@
+one:
+  title: Avocado Toast
+  description: Quick breakfast toast
+  ingredients: Bread\nAvocado\nSalt
+  instructions: Toast bread\nMash avocado\nServe
+  cuisine: American
+  meal_type: Breakfast
+  prep_minutes: 5
+  cook_minutes: 2
+  servings: 1
+  source_url: https://example.com/avocado-toast
+  category: one
+
+two:
+  title: Pasta Marinara
+  description: Classic pasta
+  ingredients: Pasta\nTomatoes\nGarlic
+  instructions: Boil pasta\nCook sauce\nCombine
+  cuisine: Italian
+  meal_type: Dinner
+  prep_minutes: 10
+  cook_minutes: 20
+  servings: 2
+  source_url: https://example.com/pasta
+  category: two

@@ -1,0 +1,65 @@
+<section class="botanical-wrap">
+  <div class="botanical-hero">
+    <div class="botanical-hero-copy">
+      <div class="botanical-pill">Recipe Archive</div>
+      <h1 class="botanical-title">Find what to cook in <em>seconds</em></h1>
+      <p class="botanical-sub">Store all cuisines in one place with smart filters, practical tags, and image-backed recipe cards.</p>
+
+      <% if current_user&.admin? %>
+        <div class="mt-6">
+          <%= link_to "Add recipe", new_recipe_path, class: "btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="botanical-hero-art"></div>
+  </div>
+
+  <div class="botanical-search">
+    <%= form_with url: recipes_path, method: :get, scope: :filters, data: { controller: "filters", action: "input->filters#submit change->filters#submit" } do |f| %>
+      <div class="botanical-grid-fields">
+        <div class="botanical-field">
+          <label>Search</label>
+          <%= f.search_field :query, value: @filters[:query], placeholder: "Name, ingredients, tags..." %>
+        </div>
+
+        <div class="botanical-field">
+          <label>Category</label>
+          <%= f.collection_select :category_id, @categories, :id, :name, { include_blank: "All", selected: @filters[:category_id] } %>
+        </div>
+
+        <div class="botanical-field">
+          <label>Meal</label>
+          <%= f.select :meal_type, options_for_select(Recipe::MEAL_TYPES, @filters[:meal_type]), { include_blank: "All" } %>
+        </div>
+
+        <div class="botanical-field">
+          <label>Cuisine</label>
+          <%= f.select :cuisine, options_for_select(Recipe::CUISINES, @filters[:cuisine]), { include_blank: "All" } %>
+        </div>
+
+        <div class="botanical-field">
+          <label>Tag</label>
+          <%= f.collection_select :tag_id, @tags, :id, :name, { include_blank: "All", selected: @filters[:tag_id] } %>
+        </div>
+
+        <div class="botanical-field">
+          <label>Sort</label>
+          <%= f.select :sort, options_for_select(@sort_options, @filters[:sort]), {} %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="botanical-grid">
+    <% if @recipes.any? %>
+      <% @recipes.each do |recipe| %>
+        <%= render "recipe_card", recipe: recipe %>
+      <% end %>
+    <% else %>
+      <div class="glass-panel col-span-full text-center">
+        <p class="text-sm text-slate-600">No recipes match those filters yet.</p>
+      </div>
+    <% end %>
+  </div>
+</section>

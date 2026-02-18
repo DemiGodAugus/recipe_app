@@ -1,0 +1,9 @@
+<div class="mt-6 space-y-2 text-sm text-slate-600">
+  <% if controller_name != "sessions" %>
+    <p><%= link_to "Log in", new_session_path(resource_name), class: "font-semibold text-slate-800 hover:text-black" %></p>
+  <% end %>
+
+  <% if devise_mapping.recoverable? && controller_name != "passwords" && controller_name != "registrations" %>
+    <p><%= link_to "Forgot your password?", new_password_path(resource_name), class: "font-semibold text-slate-800 hover:text-black" %></p>
+  <% end %>
+</div>

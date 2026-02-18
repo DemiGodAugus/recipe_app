@@ -1,0 +1,7 @@
+one:
+  name: Breakfast
+  slug: breakfast
+
+two:
+  name: Dinner
+  slug: dinner

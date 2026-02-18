@@ -1,0 +1,32 @@
+<section class="mx-auto max-w-md px-4 py-14 sm:px-6 lg:px-8">
+  <div class="glass-panel p-6 sm:p-8">
+    <p class="text-xs uppercase tracking-[0.18em] text-slate-500">Admin Area</p>
+    <h2 class="mt-2 font-[Fraunces] text-3xl text-slate-900">Welcome back</h2>
+    <p class="mt-1 text-sm text-slate-600">Sign in to create and manage recipes.</p>
+
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "mt-6 space-y-4" }) do |f| %>
+      <div>
+        <%= f.label :email, class: "field-label" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field-input" %>
+      </div>
+
+      <div>
+        <%= f.label :password, class: "field-label" %>
+        <%= f.password_field :password, autocomplete: "current-password", class: "field-input" %>
+      </div>
+
+      <% if devise_mapping.rememberable? %>
+        <label class="flex items-center gap-2 text-sm text-slate-600">
+          <%= f.check_box :remember_me, class: "rounded border-slate-300 text-slate-900 focus:ring-slate-400" %>
+          <span>Remember me</span>
+        </label>
+      <% end %>
+
+      <%= f.submit "Log in", class: "btn-primary w-full" %>
+    <% end %>
+
+    <%= render "devise/shared/links" %>
+  </div>
+</section>
